@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Lista de servicios activos</title>
+        <!--
+        <script src="https://cdn.tailwindcss.com"></script>
+        -->
+        <script src="tailwind.css"></script>
+        <script src="services.js"></script>
+
+
+    </head>
+    <body class="bg-gray-100 font-sans">
+        <div class="container mx-auto px-4 py-8">
+        <h1 class="text-3x1 font-bold text-center text-blue-700 mb-8">Lista de los servicios activos</h1>
+        <!-- Búsqueda por nombre -->
+        <div class="bg-white shadow-md rounded-lg p-6 mb-8">
+            <form id="search-form" class="flex flex-col sm:flex-row gap-4 items-center">
+                <input type="text" id="search-name" placeholder="Nombre del servicio"
+                class="w-full sm:w-1/2 p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400">
+
+                <button type="submit"
+                class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-lg">Buscar servicio</button>
+            </form>
+        </div>
+        <div id="search-result" class="mt-6 text-center text-gray-700"></div>
+        <!-- Tabla de todos los servicios -->
+         <div class="overflow-x-auto">
+            <table class="min-w-full bg-white shadow-md rounded-lg overflow-hidden">
+                <thead class="bg-blue-600 text-white">
+                    <tr>
+                        <th class="py-3 px-6 text-left">Nombre del servicio</th>
+                        <th class="py-3 px-6 text-left">IP</th>
+                        <th class="py-3 px-6 text-left">Estado</th>
+                    </tr>
+                </thead>
+                <tbody id="service-table" class="divide-y divide-gray-200">
+                    <tr>
+                        <td class="py-3 px-6" colspan="3">Cargando ...</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p class="text-center text-gray-500 text-sm mt-4">Auto-actualiza cada 5 segundos.</p>
+        </div>
+      </div>
+    </body>
+</html>

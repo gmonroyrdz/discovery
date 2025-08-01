@@ -1,0 +1,15 @@
+@startuml
+salt
+{
+{* Regresar | Adelante | Actualizar | Home }
+..
+    {
+        |= Nombre del servicio |= Dirección IP |= Estado del servicio
+        |Servicio de autenticación |  172.18.3.15  | Activo
+        |Servicio de streaming | 192.168.1.15  | Activo
+        |Servicio de correo |  10.0.10.18  | N.A.
+    }
+    [Actualizar]
+    }
+}
+@enduml

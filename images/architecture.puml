@@ -1,0 +1,19 @@
+@startuml
+title Arquitectura del servicio de descubrimiento
+component [Servicio de descubrimiento] as sd #Yellow
+rectangle "Servicio de Streaming"{
+    component [Cliente de registro] as cr #Red
+    component [Cliente de descubrimiento] as cd #Blue
+}
+component [Frontend] as fe #Purple 
+actor Usuario as usr #Pink
+
+cr <--> sd: Petición\n de\n registro
+cd <--> sd: Petición\n de\n descubrimiento
+fe <--> sd: Peticiones HTTP\n para consumir el servicio\n de descubrimiento
+usr <--> fe
+
+note left of sd: Servicio que\n tiene la lista de\n los servicios\n registrados
+note left of cr: Cliente que\n realiza una\n petición de registro\n al servicio de\n descubrimiento
+note right of cd: Cliente que\n realiza una\n petición para\n obtener la dirección\n IP de los servicios\n activos
+@end
