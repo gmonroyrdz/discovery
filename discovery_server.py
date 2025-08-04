@@ -1,8 +1,10 @@
 from flask import Flask, request, jsonify
+from flask_cors import CORS
 import time
 import sys
 
 app = Flask(__name__)
+CORS(app) # Habilitar todas las rutas
 services = {}
 TIMEOUT = 15
 
@@ -31,11 +33,15 @@ def heartbeat():
 @app.route('/services', methods=['GET'])
 def all_services():
     now = time.time()
-    active = {
-        name: info['ip']
-        for name, info in services.items()
-        if now - info['last_seen'] < TIMEOUT
-    }
+    active = {}
+
+    for name, info in services.items():
+        delta = now - info['last_seen']
+        if delta < TIMEOUT:
+            active[name] = {
+                'ip': info['ip'],
+                'last_seen': round(delta, 2)
+            }
     return jsonify(active)
 
 @app.route('/services/<name>',methods=['GET'])
